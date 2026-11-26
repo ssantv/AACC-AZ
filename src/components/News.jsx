@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { PortableText } from "@portabletext/react";
 import { Link, useNavigate, useParams } from "react-router-dom";
+import { setPageMeta, resetPageMeta } from "../meta.js";
 
 function formatDate(date) {
   return new Date(`${date}T12:00:00`).toLocaleDateString("es-ES", {
@@ -95,6 +96,25 @@ export default function News({ posts, loaded, preview = false }) {
   useEffect(() => {
     if (active) dialogRef.current?.showModal();
   }, [active]);
+
+  useEffect(() => {
+    if (preview) return;
+    if (active) {
+      setPageMeta({
+        title: active.title,
+        description: active.excerpt,
+        image: active.cover?.url
+          ? active.cover.url.includes("cdn.sanity.io")
+            ? `${active.cover.url}?w=1200&auto=format`
+            : active.cover.url
+          : "https://www.acizamora.org/logo.png",
+        url: `https://www.acizamora.org/noticias/${active.slug || ""}`,
+      });
+    } else {
+      resetPageMeta();
+    }
+    return () => resetPageMeta();
+  }, [active, preview]);
 
   useEffect(() => {
     if (preview || !loaded) return;

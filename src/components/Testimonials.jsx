@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { PortableText } from "@portabletext/react";
 import { useNavigate, useParams } from "react-router-dom";
+import { setPageMeta, resetPageMeta } from "../meta.js";
 
 function formatDate(date) {
   return new Date(`${date}T12:00:00`).toLocaleDateString("es-ES", {
@@ -49,6 +50,20 @@ export default function Testimonials({ testimonials, loaded }) {
 
   useEffect(() => {
     if (active) dialogRef.current?.showModal();
+  }, [active]);
+
+  useEffect(() => {
+    if (active) {
+      setPageMeta({
+        title: "Testimonio anónimo",
+        description: active.quote,
+        image: "https://www.acizamora.org/logo.png",
+        url: `https://www.acizamora.org/testimonios/${active.slug || ""}`,
+      });
+    } else {
+      resetPageMeta();
+    }
+    return () => resetPageMeta();
   }, [active]);
 
   useEffect(() => {

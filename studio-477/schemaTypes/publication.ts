@@ -155,6 +155,25 @@ export const publication = defineType({
             defineField({name: 'caption', title: 'Pie de foto', type: 'string'}),
           ],
         },
+        {
+          type: 'file',
+          name: 'videoFile',
+          title: 'Vídeo',
+          options: {accept: 'video/mp4,video/webm,video/quicktime'},
+          fields: [
+            defineField({
+              name: 'caption',
+              title: 'Pie de vídeo (opcional)',
+              type: 'string',
+            }),
+          ],
+          preview: {
+            select: {title: 'caption'},
+            prepare({title}) {
+              return {title: title || 'Vídeo'}
+            },
+          },
+        },
       ],
       validation: (rule) => rule.required().min(1),
     }),

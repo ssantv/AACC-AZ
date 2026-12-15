@@ -23,7 +23,8 @@ const contentQuery = `
       "cover": cover{alt, "url": asset->url},
       body[]{
         ...,
-        _type == "image" => {alt, caption, "url": asset->url}
+        _type == "image" => {alt, caption, "url": asset->url},
+        _type == "videoFile" => {caption, "url": asset->url}
       },
       location,
       registrationUrl,
@@ -35,7 +36,8 @@ const contentQuery = `
       quote,
       "story": story[]{
         ...,
-        _type == "image" => {alt, caption, "url": asset->url}
+        _type == "image" => {alt, caption, "url": asset->url},
+        _type == "videoFile" => {caption, "url": asset->url}
       }
     }
 `;

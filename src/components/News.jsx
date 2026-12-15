@@ -24,6 +24,16 @@ const portableTextComponents = {
           {value.caption && <figcaption>{value.caption}</figcaption>}
         </figure>
       ) : null,
+    videoFile: ({ value }) =>
+      value?.url ? (
+        <figure className="post-video">
+          <video controls preload="metadata">
+            <source src={value.url} />
+            Tu navegador no soporta vídeo.
+          </video>
+          {value.caption && <figcaption>{value.caption}</figcaption>}
+        </figure>
+      ) : null,
     interviewQA: ({ value }) => (
       <div className="interview-qa">
         <p className="interview-question">

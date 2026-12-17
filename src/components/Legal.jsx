@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 
-const privacyEmail = "acizamora22@gmail.com";
+const privacyEmail = "acizamora@acizamora.org";
 
 function LegalPage({ title, children }) {
   return (

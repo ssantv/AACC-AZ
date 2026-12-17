@@ -261,7 +261,7 @@ export default function App() {
                 Facebook
               </a>
               <a
-                href="mailto:acizamora22@gmail.com"
+                href="mailto:acizamora@acizamora.org"
                 target="_blank"
                 rel="noopener noreferrer"
               >

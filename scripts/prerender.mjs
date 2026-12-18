@@ -94,10 +94,14 @@ async function main() {
     const description = pub.summary || "";
     const image = pub.cover?.url
       ? pub.cover.url.includes("cdn.sanity.io")
-        ? `${pub.cover.url}?w=1200&auto=format`
-        : pub.cover.url
-      : DEFAULT_IMAGE;
-    const url = `${BASE_URL}/noticias/${pub.slug}`;
+        ? `${pub.cover.url}?w=1200&h=630&fit=crop&fm=jpg&q=80`
+        : pub.cover.url.startsWith("/")
+          ? `${BASE_URL}${pub.cover.url}`
+          : pub.cover.url
+      : pub.series === "cafe"
+        ? `${BASE_URL}/cafe_con.jpg`
+        : DEFAULT_IMAGE;
+    const url = `${BASE_URL}/noticias/${pub.slug}/`;
     const html = injectMeta(baseHtml, { title, description, image, url });
 
     const dir = path.join(distDir, "noticias", pub.slug);
@@ -108,7 +112,7 @@ async function main() {
   for (const t of testimonials) {
     const title = "Testimonio anónimo";
     const description = t.quote || "";
-    const url = `${BASE_URL}/testimonios/${t.slug}`;
+    const url = `${BASE_URL}/testimonios/${t.slug}/`;
     const html = injectMeta(baseHtml, { title, description, image: DEFAULT_IMAGE, url });
 
     const dir = path.join(distDir, "testimonios", t.slug);

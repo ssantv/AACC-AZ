@@ -115,10 +115,10 @@ export default function News({ posts, loaded, preview = false }) {
         description: active.excerpt,
         image: active.cover?.url
           ? active.cover.url.includes("cdn.sanity.io")
-            ? `${active.cover.url}?w=1200&auto=format`
+            ? `${active.cover.url}?w=1200&h=630&fit=crop&fm=jpg&q=80`
             : active.cover.url
           : "https://www.acizamora.org/logo.png",
-        url: `https://www.acizamora.org/noticias/${active.slug || ""}`,
+        url: `https://www.acizamora.org/noticias/${active.slug || ""}/`,
       });
     } else {
       resetPageMeta();
@@ -199,7 +199,7 @@ export default function News({ posts, loaded, preview = false }) {
               className="card post"
               key={post.id}
               onClick={() => {
-                if (post.slug) navigate(`/noticias/${post.slug}`);
+                if (post.slug) navigate(`/noticias/${post.slug}/`);
                 else setActive(post);
               }}
             >
@@ -236,7 +236,7 @@ export default function News({ posts, loaded, preview = false }) {
             <img
               src={
                 active.cover.url.includes("cdn.sanity.io")
-                  ? `${active.cover.url}?w=1200&auto=format`
+                  ? `${active.cover.url}?w=1200&h=630&fit=crop&fm=jpg&q=80`
                   : active.cover.url
               }
               alt={active.cover.alt || ""}

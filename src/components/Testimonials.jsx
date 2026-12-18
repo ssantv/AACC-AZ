@@ -68,7 +68,7 @@ export default function Testimonials({ testimonials, loaded }) {
         title: "Testimonio anónimo",
         description: active.quote,
         image: "https://www.acizamora.org/logo.png",
-        url: `https://www.acizamora.org/testimonios/${active.slug || ""}/`,
+        url: `https://www.acizamora.org/testimonios/${active.slug || ""}`,
       });
     } else {
       resetPageMeta();
@@ -113,7 +113,7 @@ export default function Testimonials({ testimonials, loaded }) {
               key={testimonial.id}
               onClick={() => {
                 if (!testimonial.slug) setActive(testimonial);
-                else navigate(`/testimonios/${testimonial.slug}/`);
+                else navigate(`/testimonios/${testimonial.slug}`);
               }}
             >
               <div className="testimonial-quote-block">

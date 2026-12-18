@@ -101,23 +101,23 @@ async function main() {
       : pub.series === "cafe"
         ? `${BASE_URL}/cafe_con.jpg`
         : DEFAULT_IMAGE;
-    const url = `${BASE_URL}/noticias/${pub.slug}/`;
+    const url = `${BASE_URL}/noticias/${pub.slug}`;
     const html = injectMeta(baseHtml, { title, description, image, url });
 
-    const dir = path.join(distDir, "noticias", pub.slug);
+    const dir = path.join(distDir, "noticias");
     fs.mkdirSync(dir, { recursive: true });
-    fs.writeFileSync(path.join(dir, "index.html"), html);
+    fs.writeFileSync(path.join(dir, `${pub.slug}.html`), html);
   }
 
   for (const t of testimonials) {
     const title = "Testimonio anónimo";
     const description = t.quote || "";
-    const url = `${BASE_URL}/testimonios/${t.slug}/`;
+    const url = `${BASE_URL}/testimonios/${t.slug}`;
     const html = injectMeta(baseHtml, { title, description, image: DEFAULT_IMAGE, url });
 
-    const dir = path.join(distDir, "testimonios", t.slug);
+    const dir = path.join(distDir, "testimonios");
     fs.mkdirSync(dir, { recursive: true });
-    fs.writeFileSync(path.join(dir, "index.html"), html);
+    fs.writeFileSync(path.join(dir, `${t.slug}.html`), html);
   }
 
   console.log(

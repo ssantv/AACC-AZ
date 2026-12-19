@@ -174,6 +174,38 @@ export const publication = defineType({
             },
           },
         },
+        {
+          type: 'object',
+          name: 'youtubeEmbed',
+          title: 'Vídeo de YouTube',
+          fields: [
+            defineField({
+              name: 'url',
+              title: 'Enlace del vídeo de YouTube',
+              type: 'url',
+              validation: (rule) =>
+                rule.required().custom((value) => {
+                  if (!value) return true
+                  const ok =
+                    /^https?:\/\/(www\.|m\.)?(youtube\.com\/(watch\?v=|embed\/|shorts\/|live\/)|youtu\.be\/)[\w-]+/.test(
+                      value,
+                    )
+                  return ok ? true : 'Pega un enlace de YouTube válido'
+                }),
+            }),
+            defineField({
+              name: 'caption',
+              title: 'Pie de vídeo (opcional)',
+              type: 'string',
+            }),
+          ],
+          preview: {
+            select: {title: 'url', subtitle: 'caption'},
+            prepare({title, subtitle}) {
+              return {title: 'Vídeo de YouTube', subtitle: subtitle || title}
+            },
+          },
+        },
       ],
       validation: (rule) => rule.required().min(1),
     }),

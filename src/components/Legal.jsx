@@ -60,6 +60,12 @@ export function PrivacyPolicy() {
         <a href="https://policies.google.com/privacy">Google</a>.
       </p>
 
+      <p>
+        Si una publicación incluye un vídeo de YouTube, el reproductor se carga
+        desde YouTube en su versión youtube-nocookie.com, que no instala cookies
+        hasta que se inicia la reproducción.
+      </p>
+
       <h2>Tus derechos</h2>
       <p>
         Puedes solicitar acceso, rectificación, supresión, limitación u
@@ -98,6 +104,11 @@ export function CookiePolicy() {
         <a href="https://policies.google.com/technologies/cookies">Google</a> y{" "}
         <a href="https://formspree.io/legal/privacy-policy/">Formspree</a>
         para conocer cómo utilizan estas tecnologías.
+      </p>
+
+      <p>
+        Si una publicación incluye un vídeo de YouTube, el reproductor incrustado
+        puede utilizar cookies de YouTube cuando se reproduce.
       </p>
 
       <h2>Cómo gestionarlas</h2>

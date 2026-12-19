@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { PortableText } from "@portabletext/react";
 import { useNavigate, useParams } from "react-router-dom";
 import { setPageMeta, resetPageMeta } from "../meta.js";
+import { parseYouTubeId } from "../youtube.js";
 
 function formatDate(date) {
   return new Date(`${date}T12:00:00`).toLocaleDateString("es-ES", {
@@ -34,6 +35,21 @@ const portableTextComponents = {
           {value.caption && <figcaption>{value.caption}</figcaption>}
         </figure>
       ) : null,
+    youtubeEmbed: ({ value }) => {
+      const id = parseYouTubeId(value?.url);
+      return id ? (
+        <figure className="post-video post-youtube">
+          <iframe
+            src={`https://www.youtube-nocookie.com/embed/${id}`}
+            title={value.caption || "Vídeo de YouTube"}
+            loading="lazy"
+            allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowFullScreen
+          />
+          {value.caption && <figcaption>{value.caption}</figcaption>}
+        </figure>
+      ) : null;
+    },
   },
 };
 
